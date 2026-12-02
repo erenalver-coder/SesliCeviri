@@ -148,6 +148,17 @@
         </LinearLayout>
     </ScrollView>
 
+    <TextView
+        android:id="@+id/credit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:text="Created by Eren Alver"
+        android:textColor="@color/muted"
+        android:textSize="12sp" />
+
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
@@ -159,7 +170,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:paddingTop="8dp"
-        android:paddingBottom="22dp">
+        android:paddingBottom="14dp">
 
         <LinearLayout
             android:layout_width="0dp"

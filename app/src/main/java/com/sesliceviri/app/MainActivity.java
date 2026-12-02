@@ -59,33 +59,40 @@ public class MainActivity extends Activity {
     private static final int COLOR_TEXT = 0xFFF2F4F7;
     private static final int COLOR_MUTED = 0xFF8A93A3;
 
-    /** Görünen ad, Google Translate kodu, ses tanıma / seslendirme dili. */
+    /**
+     * Her dil: Türkçe adı, Google Translate kodu, ses tanıma/seslendirme dili,
+     * kendi dilindeki adı, "basılı tut", "konuşuyor", "bırakınca çevirir",
+     * "dinleniyor" ve ortadaki bilgi mesajı.
+     */
+    private static final int L_TR = 0, L_CODE = 1, L_LOCALE = 2, L_NATIVE = 3,
+            L_HOLD = 4, L_SPEAKING = 5, L_RELEASE = 6, L_LISTENING = 7, L_INFO = 8;
+
     private static final String[][] LANGS = {
-            {"Türkçe", "tr", "tr-TR"},
-            {"İngilizce", "en", "en-US"},
-            {"Almanca", "de", "de-DE"},
-            {"Arapça", "ar", "ar-SA"},
-            {"Rusça", "ru", "ru-RU"},
-            {"Fransızca", "fr", "fr-FR"},
-            {"İspanyolca", "es", "es-ES"},
-            {"İtalyanca", "it", "it-IT"},
-            {"Farsça", "fa", "fa-IR"},
-            {"Azerbaycanca", "az", "az-AZ"},
-            {"Ukraynaca", "uk", "uk-UA"},
-            {"Gürcüce", "ka", "ka-GE"},
-            {"Bulgarca", "bg", "bg-BG"},
-            {"Yunanca", "el", "el-GR"},
-            {"Romence", "ro", "ro-RO"},
-            {"Lehçe", "pl", "pl-PL"},
-            {"Hollandaca", "nl", "nl-NL"},
-            {"Portekizce", "pt", "pt-PT"},
-            {"Çince", "zh-CN", "zh-CN"},
-            {"Japonca", "ja", "ja-JP"},
-            {"Korece", "ko", "ko-KR"},
-            {"Hintçe", "hi", "hi-IN"},
-            {"Urduca", "ur", "ur-PK"},
-            {"Kazakça", "kk", "kk-KZ"},
-            {"Özbekçe", "uz", "uz-UZ"},
+            {"Türkçe", "tr", "tr-TR", "Türkçe", "Basılı tut, konuş", "Konuşuyor", "Bırakınca çevirir", "DİNLENİYOR…", "Mikrofona basılı tutun ve konuşun.\nKonuşmanız yazıya dönüşür, hemen altında çevirisi görünür.\n\nSohbeti temizlemek için ekrana uzun basın."},
+            {"İngilizce", "en", "en-US", "English", "Hold to speak", "Speaking", "Release to translate", "LISTENING…", "Hold the microphone and speak.\nYour words appear as text, with the translation right below.\n\nLong-press the screen to clear the conversation."},
+            {"Almanca", "de", "de-DE", "Deutsch", "Gedrückt halten", "Spricht", "Loslassen zum Übersetzen", "HÖRT ZU…", "Halten Sie das Mikrofon gedrückt und sprechen Sie.\nIhre Worte erscheinen als Text, die Übersetzung direkt darunter.\n\nLange auf den Bildschirm drücken, um das Gespräch zu löschen."},
+            {"Arapça", "ar", "ar-SA", "العربية", "اضغط مع الاستمرار وتحدث", "يتحدث", "اترك للترجمة", "يستمع…", "اضغط مع الاستمرار على الميكروفون وتحدث.\nيظهر كلامك كنص، وتظهر الترجمة أسفله مباشرة.\n\nاضغط مطولاً على الشاشة لمسح المحادثة."},
+            {"Rusça", "ru", "ru-RU", "Русский", "Удерживайте и говорите", "Говорит", "Отпустите для перевода", "СЛУШАЮ…", "Удерживайте микрофон и говорите.\nВаша речь появится текстом, а перевод — сразу под ним.\n\nДолгое нажатие на экран очищает разговор."},
+            {"Fransızca", "fr", "fr-FR", "Français", "Maintenez pour parler", "Parle", "Relâchez pour traduire", "ÉCOUTE…", "Maintenez le micro et parlez.\nVos paroles s'affichent en texte, avec la traduction juste en dessous.\n\nAppui long sur l'écran pour effacer la conversation."},
+            {"İspanyolca", "es", "es-ES", "Español", "Mantén pulsado y habla", "Hablando", "Suelta para traducir", "ESCUCHANDO…", "Mantén pulsado el micrófono y habla.\nTus palabras aparecen como texto, con la traducción justo debajo.\n\nMantén pulsada la pantalla para borrar la conversación."},
+            {"İtalyanca", "it", "it-IT", "Italiano", "Tieni premuto e parla", "Sta parlando", "Rilascia per tradurre", "IN ASCOLTO…", "Tieni premuto il microfono e parla.\nLe tue parole appaiono come testo, con la traduzione subito sotto.\n\nTieni premuto lo schermo per cancellare la conversazione."},
+            {"Farsça", "fa", "fa-IR", "فارسی", "نگه دارید و صحبت کنید", "در حال صحبت", "برای ترجمه رها کنید", "در حال شنیدن…", "میکروفون را نگه دارید و صحبت کنید.\nسخنان شما به متن تبدیل می‌شود و ترجمه درست زیر آن می‌آید.\n\nبرای پاک کردن گفتگو، صفحه را طولانی لمس کنید."},
+            {"Azerbaycanca", "az", "az-AZ", "Azərbaycanca", "Basıb saxla, danış", "Danışır", "Tərcümə üçün burax", "DİNLƏYİR…", "Mikrofonu basıb saxlayın və danışın.\nSözləriniz mətnə çevrilir, tərcüməsi isə dərhal altında görünür.\n\nSöhbəti silmək üçün ekrana uzun basın."},
+            {"Ukraynaca", "uk", "uk-UA", "Українська", "Утримуйте й говоріть", "Говорить", "Відпустіть для перекладу", "СЛУХАЮ…", "Утримуйте мікрофон і говоріть.\nВаші слова з'являться текстом, а переклад — одразу під ним.\n\nДовге натискання на екран очищає розмову."},
+            {"Gürcüce", "ka", "ka-GE", "ქართული", "დააჭირეთ და ილაპარაკეთ", "ლაპარაკობს", "გაუშვით თარგმნისთვის", "უსმენს…", "დააჭირეთ მიკროფონს და ილაპარაკეთ.\nთქვენი სიტყვები ტექსტად გამოჩნდება, თარგმანი კი მის ქვეშ.\n\nსაუბრის გასასუფთავებლად ხანგრძლივად დააჭირეთ ეკრანს."},
+            {"Bulgarca", "bg", "bg-BG", "Български", "Задръжте и говорете", "Говори", "Пуснете за превод", "СЛУША…", "Задръжте микрофона и говорете.\nДумите ви се появяват като текст, а преводът – точно под тях.\n\nЗадръжте върху екрана, за да изчистите разговора."},
+            {"Yunanca", "el", "el-GR", "Ελληνικά", "Κρατήστε πατημένο και μιλήστε", "Μιλάει", "Αφήστε για μετάφραση", "ΑΚΟΥΕΙ…", "Κρατήστε πατημένο το μικρόφωνο και μιλήστε.\nΤα λόγια σας εμφανίζονται ως κείμενο, με τη μετάφραση ακριβώς από κάτω.\n\nΠατήστε παρατεταμένα την οθόνη για να διαγράψετε τη συνομιλία."},
+            {"Romence", "ro", "ro-RO", "Română", "Ține apăsat și vorbește", "Vorbește", "Eliberează pentru traducere", "ASCULTĂ…", "Ține apăsat microfonul și vorbește.\nCuvintele tale apar ca text, cu traducerea chiar dedesubt.\n\nApasă lung pe ecran pentru a șterge conversația."},
+            {"Lehçe", "pl", "pl-PL", "Polski", "Przytrzymaj i mów", "Mówi", "Puść, aby przetłumaczyć", "SŁUCHAM…", "Przytrzymaj mikrofon i mów.\nTwoje słowa pojawią się jako tekst, a tłumaczenie tuż pod nimi.\n\nPrzytrzymaj ekran, aby wyczyścić rozmowę."},
+            {"Hollandaca", "nl", "nl-NL", "Nederlands", "Ingedrukt houden en spreken", "Spreekt", "Loslaten om te vertalen", "LUISTERT…", "Houd de microfoon ingedrukt en spreek.\nJe woorden verschijnen als tekst, met de vertaling er direct onder.\n\nDruk lang op het scherm om het gesprek te wissen."},
+            {"Portekizce", "pt", "pt-PT", "Português", "Mantenha premido e fale", "A falar", "Solte para traduzir", "A OUVIR…", "Mantenha o microfone premido e fale.\nAs suas palavras aparecem como texto, com a tradução logo abaixo.\n\nPrima longamente o ecrã para limpar a conversa."},
+            {"Çince", "zh-CN", "zh-CN", "中文", "按住说话", "正在说话", "松开即翻译", "正在聆听…", "按住麦克风并说话。\n您的话会显示为文字，翻译紧随其下。\n\n长按屏幕可清除对话。"},
+            {"Japonca", "ja", "ja-JP", "日本語", "押しながら話す", "話しています", "離すと翻訳", "聞き取り中…", "マイクを押したまま話してください。\n話した内容が文字で表示され、すぐ下に翻訳が出ます。\n\n画面を長押しすると会話を消去できます。"},
+            {"Korece", "ko", "ko-KR", "한국어", "누른 채 말하기", "말하는 중", "놓으면 번역", "듣는 중…", "마이크를 누른 채 말하세요.\n말한 내용이 글자로 표시되고 바로 아래에 번역이 나타납니다.\n\n화면을 길게 누르면 대화가 지워집니다."},
+            {"Hintçe", "hi", "hi-IN", "हिन्दी", "दबाकर रखें और बोलें", "बोल रहे हैं", "अनुवाद के लिए छोड़ें", "सुन रहा है…", "माइक्रोफ़ोन दबाकर रखें और बोलें।\nआपके शब्द टेक्स्ट में दिखेंगे, ठीक नीचे अनुवाद के साथ।\n\nबातचीत मिटाने के लिए स्क्रीन को देर तक दबाएँ।"},
+            {"Urduca", "ur", "ur-PK", "اردو", "دبائے رکھیں اور بولیں", "بول رہے ہیں", "ترجمے کے لیے چھوڑیں", "سن رہا ہے…", "مائیکروفون دبائے رکھیں اور بولیں۔\nآپ کے الفاظ متن میں ظاہر ہوں گے، اور ترجمہ بالکل نیچے۔\n\nگفتگو صاف کرنے کے لیے اسکرین کو دیر تک دبائیں۔"},
+            {"Kazakça", "kk", "kk-KZ", "Қазақша", "Басып тұрып сөйлеңіз", "Сөйлеп тұр", "Аудару үшін жіберіңіз", "ТЫҢДАП ТҰР…", "Микрофонды басып тұрып сөйлеңіз.\nСөздеріңіз мәтін болып шығады, аудармасы дәл астында.\n\nӘңгімені тазалау үшін экранды ұзақ басыңыз."},
+            {"Özbekçe", "uz", "uz-UZ", "Oʻzbekcha", "Bosib turing va gapiring", "Gapirmoqda", "Tarjima uchun qoʻyib yuboring", "TINGLAMOQDA…", "Mikrofonni bosib turing va gapiring.\nSoʻzlaringiz matn boʻlib chiqadi, tarjimasi esa darhol ostida.\n\nSuhbatni tozalash uchun ekranni uzoq bosing."},
     };
 
     private final int[] langIdx = {0, 1};
@@ -180,6 +187,11 @@ public class MainActivity extends Activity {
             confirmClear();
             return true;
         });
+
+        TextView credit = findViewById(R.id.credit);
+        credit.setText(android.text.Html.fromHtml(
+                "Created by <font color='#C9CFD8'><b>Eren Alver</b></font>",
+                android.text.Html.FROM_HTML_MODE_LEGACY));
 
         setupMic(micRed, RED);
         setupMic(micBlue, BLUE);
@@ -281,10 +293,18 @@ public class MainActivity extends Activity {
     }
 
     private void updateLabels() {
-        langRedText.setText(LANGS[langIdx[RED]][0]);
-        langBlueText.setText(LANGS[langIdx[BLUE]][0]);
-        if (activeSide != RED) micRedLabel.setText(LANGS[langIdx[RED]][0]);
-        if (activeSide != BLUE) micBlueLabel.setText(LANGS[langIdx[BLUE]][0]);
+        langRedText.setText(LANGS[langIdx[RED]][L_NATIVE]);
+        langBlueText.setText(LANGS[langIdx[BLUE]][L_NATIVE]);
+        if (activeSide != RED) {
+            micRedLabel.setText(LANGS[langIdx[RED]][L_NATIVE]);
+            micRedHint.setText(LANGS[langIdx[RED]][L_HOLD]);
+        }
+        if (activeSide != BLUE) {
+            micBlueLabel.setText(LANGS[langIdx[BLUE]][L_NATIVE]);
+            micBlueHint.setText(LANGS[langIdx[BLUE]][L_HOLD]);
+        }
+        // Ortadaki bilgi mesajı kırmızı mikrofonun dilinde
+        emptyHint.setText(LANGS[langIdx[RED]][L_INFO]);
     }
 
     private void updateSpeakButton() {
@@ -294,7 +314,7 @@ public class MainActivity extends Activity {
     private void pickLang(int side) {
         if (activeSide != -1) return;
         String[] names = new String[LANGS.length];
-        for (int i = 0; i < LANGS.length; i++) names[i] = LANGS[i][0];
+        for (int i = 0; i < LANGS.length; i++) names[i] = LANGS[i][L_NATIVE] + "  (" + LANGS[i][L_TR] + ")";
         new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(side == RED ? "Kırmızı mikrofonun dili" : "Mavi mikrofonun dili")
                 .setSingleChoiceItems(names, langIdx[side], (d, which) -> {
@@ -397,7 +417,7 @@ public class MainActivity extends Activity {
 
     private void beginRecognition() {
         if (activeSide == -1 || recognizer == null) return;
-        String locale = LANGS[langIdx[activeSide]][2];
+        String locale = LANGS[langIdx[activeSide]][L_LOCALE];
         Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, locale);
@@ -536,11 +556,11 @@ public class MainActivity extends Activity {
         }
         setBubbleListening(b, false);
         b.original.setText(text);
-        b.translated.setText("Çevriliyor…");
+        b.translated.setText("…");
         int from = langIdx[side];
         int to = langIdx[1 - side];
         b.targetLang = to;
-        translate(text, LANGS[from][1], LANGS[to][1], b);
+        translate(text, LANGS[from][L_CODE], LANGS[to][L_CODE], b);
         scrollToBottom();
     }
 
@@ -572,9 +592,9 @@ public class MainActivity extends Activity {
             pulse.setRepeatCount(ValueAnimator.INFINITE);
             pulse.setRepeatMode(ValueAnimator.REVERSE);
             pulse.start();
-            label.setText("Konuşuyor");
+            label.setText(LANGS[langIdx[side]][L_SPEAKING]);
             label.setTextColor(0xFFFFFFFF);
-            hint.setText("Bırakınca çevirir");
+            hint.setText(LANGS[langIdx[side]][L_RELEASE]);
         } else {
             mic.setBackgroundResource(side == RED ? R.drawable.mic_red : R.drawable.mic_blue);
             mic.animate().scaleX(1f).scaleY(1f).setDuration(120).start();
@@ -582,9 +602,9 @@ public class MainActivity extends Activity {
             halo.setAlpha(0f);
             halo.setScaleX(1f);
             halo.setScaleY(1f);
-            label.setText(LANGS[langIdx[side]][0]);
+            label.setText(LANGS[langIdx[side]][L_NATIVE]);
             label.setTextColor(0xFFC9CFD8);
-            hint.setText("Basılı tut, konuş");
+            hint.setText(LANGS[langIdx[side]][L_HOLD]);
         }
     }
 
@@ -634,7 +654,7 @@ public class MainActivity extends Activity {
         int maxW = (int) (getResources().getDisplayMetrics().widthPixels * 0.82f) - dp(28);
 
         b.status = new TextView(this);
-        b.status.setText("● DİNLENİYOR…");
+        b.status.setText("● " + LANGS[langIdx[side]][L_LISTENING]);
         b.status.setTextSize(12);
         b.status.setTypeface(Typeface.DEFAULT_BOLD);
         b.status.setLetterSpacing(0.04f);
@@ -751,7 +771,7 @@ public class MainActivity extends Activity {
     private void speak(String text, int langIndex, boolean force) {
         if (tts == null || !ttsReady) return;
         if (!speakOn && !force) return;
-        Locale loc = Locale.forLanguageTag(LANGS[langIndex][2]);
+        Locale loc = Locale.forLanguageTag(LANGS[langIndex][L_LOCALE]);
         int r = tts.setLanguage(loc);
         if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) {
             if (force) toast("Bu dil için sesli okuma telefonda yüklü değil.");
